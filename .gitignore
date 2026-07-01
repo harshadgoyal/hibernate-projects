@@ -1,0 +1,13 @@
+# Maven
+**/target/
+
+# Eclipse
+**/.settings/
+**/.classpath
+**/.project
+
+# macOS
+**/.DS_Store
+
+# Workspace metadata
+.metadata/
