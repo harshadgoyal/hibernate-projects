@@ -1,0 +1,192 @@
+package com.univ;
+
+import java.util.List;
+import java.util.Scanner;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
+import com.univ.entities.Product;
+
+/**
+ * Hello world!
+ *
+ */
+public class HQLApp6 
+{
+	static SessionFactory sf = null;
+    public static void main( String[] args )
+    {
+        Configuration cfg = new Configuration();
+        cfg.configure("hbm.cfg.xml");
+        sf = cfg.buildSessionFactory();
+//        System.out.println("***Select All Products***");
+//        SelectAll();
+//        System.out.println("***Select All Products order by prise***");
+//        SelectAllOrder();
+//        System.out.println("***Select product name from Product***");
+//        SelectAllProductName();
+//        System.out.println("***Select Where***");
+//        SelectWhere();
+//        System.out.println("***Select Where And***");
+//        SelectWhereAnd();
+//        System.out.println("***Select Between And***");
+//        SelectBetweenAnd();
+//        System.out.println("***Select In***");
+//        SelectIn();
+        System.out.println("***Select like***");
+        SelectLike();
+        
+        
+        sf.close();
+        
+    }
+    static void SelectWhere()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product where price <:pri");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter price:");
+        double pri = sc.nextDouble();
+        q.setParameter("pri", pri);
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectWhereAnd()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product where price >:pri"+" and price<:pri1");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter price:");
+        double pri = sc.nextDouble();
+        System.out.println("Enter 2nd prise:");
+        double pri1 = sc.nextDouble();
+        q.setParameter("pri", pri);
+        q.setParameter("pri1", pri1);
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectBetweenAnd()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product where price between :pri and :pri1");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter price:");
+        double pri = sc.nextDouble();
+        System.out.println("Enter 2nd prise:");
+        double pri1 = sc.nextDouble();
+        q.setParameter("pri", pri);
+        q.setParameter("pri1", pri1);
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectIn()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product where price in (:pri, :pri1, 6500)");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter price:");
+        double pri = sc.nextDouble();
+        System.out.println("Enter 2nd prise:");
+        double pri1 = sc.nextDouble();
+        q.setParameter("pri", pri);
+        q.setParameter("pri1", pri1);
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectLike()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product where pname like '%m%'");
+        
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectSum()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("select sum(price) from Product");
+        
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    
+    static void SelectAll()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product");
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectAllOrder()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product order by price desc");
+        List<Product> lst = q.getResultList();
+        for (Product pro : lst) {
+			System.out.println(pro);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectAllProductName()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("select pName from Product ");
+        List<String> lst = q.getResultList();
+        for (String str : lst) {
+			System.out.println(str);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+}

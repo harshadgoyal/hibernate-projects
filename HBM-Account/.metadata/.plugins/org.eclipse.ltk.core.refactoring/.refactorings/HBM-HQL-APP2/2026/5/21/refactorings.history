@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;App.java&apos; to &apos;HBM-HQL-APP2/src/main/java/com.univ.HBM_HQL_APP2&apos;&#x0A;- Original project: &apos;HBM-HQL-APP2&apos;&#x0A;- Destination element: &apos;HBM-HQL-APP2/src/main/java/com.univ.HBM_HQL_APP2&apos;&#x0A;- Original element: &apos;com.univ.HBM_HQL_APP2.App.java&apos;" description="Copy compilation unit" destination="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.univ.HBM_HQL_APP2" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.univ.HBM_HQL_APP2{App.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1779530551088" units="1" version="1.0"/>
+</session>

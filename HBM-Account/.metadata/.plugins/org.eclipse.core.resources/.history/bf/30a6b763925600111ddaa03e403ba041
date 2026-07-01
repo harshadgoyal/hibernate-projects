@@ -1,0 +1,75 @@
+package com.univ.HBM_HQL_APP2;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
+import com.univ.entities.Employee;
+
+/**
+ * Hello world!
+ *
+ */
+public class HQLApp2 
+{
+	static SessionFactory sf = null;
+    public static void main( String[] args )
+    {
+        Configuration cfg = new Configuration();
+        cfg.configure("hbm.cfg.xml");
+        sf = cfg.buildSessionFactory();
+        //System.out.println("**Select All Employee**");
+        //selectAll();
+        System.out.println("**Select All Employee order by name**");
+        selectAllOrder();
+        sf.close();
+        
+    }
+    
+    static void selectAll()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Employee");
+        List<Employee>lst = q.getResultList();
+        for (Employee employee : lst) {
+			System.out.println(employee);
+		}
+        
+        tnx.commit();
+        session.close();
+       
+    }
+    static void selectAllOrder()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Employee order by empName desc");
+        List<Employee>lst = q.getResultList();
+        for (Employee employee : lst) {
+			System.out.println(employee);
+		}
+        
+        tnx.commit();
+        session.close();
+       
+    }
+    static void selectAllEmpName()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("select empName from Employee");
+        List<Employee>lst = q.getResultList();
+        for (Employee employee : lst) {
+			System.out.println(employee);
+		}
+        
+        tnx.commit();
+        session.close();
+       
+    }
+}

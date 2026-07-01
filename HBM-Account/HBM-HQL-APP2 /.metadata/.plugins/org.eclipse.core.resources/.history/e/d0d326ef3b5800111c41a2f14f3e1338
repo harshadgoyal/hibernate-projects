@@ -1,0 +1,71 @@
+package com.assign.Account_App;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
+import com.assign.entities.Account;
+
+/**
+ * Hello world!
+ *
+ */
+public class HQLApp6 
+{
+	static SessionFactory sf = null;
+    public static void main( String[] args )
+    {
+        Configuration cfg = new Configuration();
+        cfg.configure("Acc.cfg.xml");
+        sf = cfg.buildSessionFactory();
+//        System.out.println("***Select all employees***");
+//        selectAll();
+//        System.out.println("***Select from Account order by***");
+//        selectAllOrder();
+        System.out.println("***Select Customer name from Account***");
+        selectAllName();
+
+        sf.close();
+        
+    }
+    static void selectAll()
+    {
+    	 Session session = sf.openSession();
+         Transaction trx = session.beginTransaction();
+         Query q = session.createQuery("from Account");
+         List<Account> lst = q.getResultList();
+         for (Account account : lst) {
+			System.out.println(account);
+		}
+         trx.commit();
+         session.close();
+    }
+    static void selectAllOrder()
+    {
+    	 Session session = sf.openSession();
+         Transaction trx = session.beginTransaction();
+         Query q = session.createQuery("from Account order by balance desc");
+         List<Account> lst = q.getResultList();
+         for (Account account : lst) {
+			System.out.println(account);
+		}
+         trx.commit();
+         session.close();
+    }
+    static void selectAllName()
+    {
+    	 Session session = sf.openSession();
+         Transaction trx = session.beginTransaction();
+         Query q = session.createQuery("select custName from Account");
+         List<String> lst = q.getResultList();
+         for (String str : lst) {
+			System.out.println(str);
+		}
+         trx.commit();
+         session.close();
+    }
+}

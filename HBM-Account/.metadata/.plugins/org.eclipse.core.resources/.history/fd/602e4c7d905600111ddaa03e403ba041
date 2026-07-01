@@ -1,0 +1,35 @@
+package com.univ.HBM_HQL_APP2;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+
+import com.univ.entities.Employee;
+
+/**
+ * Hello world!
+ *
+ */
+public class HQLApp2 
+{
+	static SessionFactory sf = null;
+    public static void main( String[] args )
+    {
+        Configuration cfg = new Configuration();
+        cfg.configure("hbm.cfg.xml");
+        sf = cfg.buildSessionFactory();
+        
+    }
+    
+    static void selectAll()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        
+        
+        tnx.commit();
+        session.close();
+        sf.close();
+    }
+}

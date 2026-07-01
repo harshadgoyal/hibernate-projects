@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.univ.HBM_HQL_APP2.HQLApp2&apos; to &apos;CriteriaApp2&apos;&#x0A;- Original project: &apos;CriteriaAPP3&apos;&#x0A;- Original element: &apos;com.univ.HBM_HQL_APP2.HQLApp2&apos;&#x0A;- Renamed element: &apos;com.univ.HBM_HQL_APP2.CriteriaApp2&apos;&#x0A;- Update references to refactored element&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;HQLApp2&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.univ.HBM_HQL_APP2{HQLApp2.java[HQLApp2" matchStrategy="1" name="CriteriaApp2" qualified="false" references="true" similarDeclarations="false" stamp="1779717772050" textual="false" version="1.0"/>
+</session>

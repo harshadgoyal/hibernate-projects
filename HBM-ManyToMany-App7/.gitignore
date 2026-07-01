@@ -1,0 +1,14 @@
+ # Maven
+target/
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

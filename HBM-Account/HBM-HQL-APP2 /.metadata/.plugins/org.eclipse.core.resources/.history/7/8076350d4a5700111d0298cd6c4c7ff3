@@ -1,0 +1,59 @@
+package com.univ;
+
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
+import com.univ.entities.Product;
+
+/**
+ * Hello world!
+ *
+ */
+public class HQLApp6 
+{
+	static SessionFactory sf = null;
+    public static void main( String[] args )
+    {
+        Configuration cfg = new Configuration();
+        cfg.configure("hbm.cfg.xml");
+        sf = cfg.buildSessionFactory();
+//        System.out.println("***Select All Products***");
+//        SelectAll();
+        System.out.println("***Select All Products order by prise***");
+        SelectAllOrder();
+        
+        sf.close();
+        
+    }
+    static void SelectAll()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product");
+        List<Product> lst = q.getResultList();
+        for (Product product : lst) {
+			System.out.println(product);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+    static void SelectAllOrder()
+    {
+    	Session session = sf.openSession();
+        Transaction tnx = session.beginTransaction();
+        Query q = session.createQuery("from Product order by price");
+        List<Double> lst = q.getResultList();
+        for (Double double : lst) {
+			System.out.println(double);
+		}
+        tnx.commit();
+        
+        session.close();
+    }
+}

@@ -1,0 +1,5 @@
+package com.univ.Entities;
+
+public class Manager {
+
+}
